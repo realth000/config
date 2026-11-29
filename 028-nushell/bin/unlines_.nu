@@ -1,7 +1,7 @@
 module internal {
-    export def fatal [error: string, help?: string, exit_code: int = 1] {
+    export def fatal [error: string, help?: string] {
         use ../log.nu fatal
-        fatal "unlines" $error $help $exit_code
+        fatal "unlines" $error $help
     }
 }
 

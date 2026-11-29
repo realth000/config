@@ -1,7 +1,7 @@
 module internal {
-    export def fatal [error: string, help?: string, exit_code: int = 1] {
+    export def fatal [error: string, help?: string] {
         use ../log.nu fatal
-        fatal "patch" $error $help $exit_code
+        fatal "patch" $error $help
     }
 
     export def expand-run-paths [cmd: string, input: string, on_path: closure] : nothing -> int {

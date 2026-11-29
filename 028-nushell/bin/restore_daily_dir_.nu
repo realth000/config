@@ -1,7 +1,7 @@
 module internal {
-    export def fatal [error: string, help?: oneof<string, nothing>, exit_code: int = 1] {
+    export def fatal [error: string, help?: oneof<string, nothing>] {
         use ../log.nu fatal
-        fatal "restore-daily-dir" $error $help $exit_code
+        fatal "restore-daily-dir" $error $help
     }
 }
 

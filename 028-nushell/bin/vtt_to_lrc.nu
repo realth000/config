@@ -83,9 +83,9 @@ module internal {
         }
     }
 
-    export def fatal [error: string, help?: string, exit_code: int = 1] {
+    export def fatal [error: string, help?: string] {
         use ../log.nu fatal
-        fatal "vtt2lrc" $error $help $exit_code
+        fatal "vtt2lrc" $error $help
     }
 
     # Collect vtt files at path
