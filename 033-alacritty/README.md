@@ -10,11 +10,11 @@ For customizing config on each machine instead of hardcode values in this git re
 
 Run in nushell in `033-alacritty`:
 
-```nushell
+```nu
 mkdir ~/.config/alacritty
-ln -s $"($env.PWD)/alacritty.toml" $"($env.HOME)/.config/alacritty/alacritty.toml"
-ln -s $"($env.PWD)/themes" $"($env.HOME)/.config/alacritty/themes"
-ln -s $"($env.PWD)/custom" $"($env.HOME)/.config/alacritty/custom"
+ln -sf $"($env.PWD)/alacritty.toml" $"($env.HOME)/.config/alacritty/alacritty.toml"
+ln -sf $"($env.PWD)/themes" $"($env.HOME)/.config/alacritty/themes"
+ln -sf $"($env.PWD)/custom" $"($env.HOME)/.config/alacritty/custom"
 ```
 
 ### Windows
@@ -43,7 +43,7 @@ ipc_socket = false
 import = ["custom/custom.toml"]
 ```
 
-So in `custom/custom.toml`, we can write different config values on each machine:
+In `custom/custom.toml`, use different config values on each machine:
 
 ```toml
 [general]

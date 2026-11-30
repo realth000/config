@@ -25,12 +25,12 @@ For linux:
 
 Run in nushell in the current directory:
 
-```nushell
-ln -s $"($env.PWD)/init.lua" $"($env.HOME)/.config/nvim/init.lua"
-ln -s $"($env.PWD)/lua" $"($env.HOME)/.config/nvim/lua"
-ln -s $"($env.PWD)/after" $"($env.HOME)/.config/nvim/after"
-ln -s $"($env.PWD)/.emmyrc.lua" $"($env.HOME)/.config/nvim/.emmyrc.lua"
-ln -s $"($env.PWD)/.luafmt.toml" $"($env.HOME)/.config/nvim/.luafmt.toml"
+```nu
+ln -sf $"($env.PWD)/init.lua" $"($env.HOME)/.config/nvim/init.lua"
+ln -sf $"($env.PWD)/lua" $"($env.HOME)/.config/nvim/lua"
+ln -sf $"($env.PWD)/after" $"($env.HOME)/.config/nvim/after"
+ln -sf $"($env.PWD)/.emmyrc.lua" $"($env.HOME)/.config/nvim/.emmyrc.lua"
+ln -sf $"($env.PWD)/.luafmt.toml" $"($env.HOME)/.config/nvim/.luafmt.toml"
 ```
 
 ### Windows

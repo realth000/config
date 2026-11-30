@@ -5,5 +5,5 @@
 ### Linux
 
 ```nu
-ln -s $"($env.PWD)/keybindings.json5" $"($env.HOME)/.config/Code/User/keybindings.json"
+ln -sf $"($env.PWD)/keybindings.json5" $"($env.HOME)/.config/Code/User/keybindings.json"
 ```
