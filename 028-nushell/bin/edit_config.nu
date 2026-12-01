@@ -45,53 +45,24 @@ module internal {
         }
     }
 
-    export def all_targets [] {
+    export def all_targets []: nothing -> table {
         return [
-            {
-                target: "nu"
-                detail: "nushell"
-                path: $"($nu.default-config-dir)"
-                use_lsp: true
-            }
-            {
-                target: "wz"
-                detail: "wezterm"
-                path: $"($env.WEZTERM_CONFIG_PATH)"
-                use_lsp: false
-            }
-            {
-                target: "nv"
-                detail: "neovim"
-                path: $"(nvim_config_path)"
-                use_lsp: true
-            }
-            {
-                target: "zlj"
-                detail: "zellij"
-                path: $"(get-zellij-path)"
-                use_lsp: true
-            }
-            {
-                target: "alc"
-                detail: "alacritty"
-                path: $"(get-alacritty-path)"
-                use_lsp: true
-            }
-            {
-                target: "sts"
-                detail: "starship"
-                path: $"("~" | path expand | path join ".config" "starship.toml")"
-                use_lsp: true
-            }
+            [target, detail, path, use_lsp];
+            ["nu", "nushell", $"($nu.default-config-dir)", true]
+            ["nv", "neovim", $"(nvim_config_path)", true]
+            ["zlj", "zellij", $"(get-zellij-path)", true]
+            ["alc", "alacritty", $"(get-alacritty-path)", true]
+            ["sts", "starship", $"("~" | path expand | path join ".config" "starship.toml")", true]
+            ["ssh", "ssh", $"("~" | path expand | path join ".ssh" "config")", true]
         ]
     }
 }
 
 def "nu-complete targets" [] {
     use internal all_targets
-    let values = all_targets | each { { value: $in.target, description: $in.detail } }
-
-    {completions: $values}
+    {
+        completions: (all_targets)
+    }
 }
 
 # Edit config.
@@ -106,8 +77,13 @@ export def edit-config [
     check-envs
 
     if $print_targets {
-        print "all available targets:"
-        print $"(all_targets | to json)"
+        let targets = all_targets
+        print "All available targets:"
+        print ""
+        print $targets
+        print ""
+        print "Use ec <target> to edit config."
+        print ($"    e.g. ec ($targets | first | get target)")
         return
     }
 
